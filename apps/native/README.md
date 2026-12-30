@@ -93,6 +93,9 @@ build). It needs the Android SDK, the NDK (`NDK_HOME`) and a JDK. The APK is
 - `plugin/`: the Android half of the app, as a Tauri plugin, which Tauri adds to the build by
   itself. Its Kotlin (`plugin/android`) unpacks the UI, unpacks and updates yt-dlp
   (youtubedl-android) while the server already runs, and keeps playing with the screen off.
+- yt-dlp is updated at most once a day, and only to a file with the fingerprint GitHub gives.
+- The library is left out of Android's backup (`allowBackup` in the plugin's manifest), so
+  uninstalling the app deletes it for good.
 - Splash screen: `plugin/android/src/main/res` (`drawable/splash*.xml`, `values*/splash.xml`), held
   until the page has loaded by `Splash.kt`. Android 12 and newer draw the logo as an animation;
   older ones show it still.
